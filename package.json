@@ -1,0 +1,39 @@
+{
+  "name": "tiendacellphone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tienda de celulares tipo eBay con Quasar 3 + Vue 3 + CouchDB/PouchDB",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "lint": "eslint src scripts",
+    "format": "prettier --write \"src/**/*.{js,vue,scss}\" \"scripts/*.mjs\"",
+    "start:db": "bash scripts/start-couchdb.sh",
+    "init:db": "node scripts/init-couchdb.mjs",
+    "deploy:temporal": "bash scripts/deploy-temporal.sh"
+  },
+  "dependencies": {
+    "@quasar/extras": "^1.17.0",
+    "axios": "^1.13.6",
+    "pinia": "^3.0.3",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^2.6.2",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "^10.6.0",
+    "playwright-core": "^1.65.1",
+    "postcss": "^8.5.6",
+    "pouchdb-server": "4.2.0",
+    "prettier": "^3.7.4",
+    "sass-embedded": "^1.108.2",
+    "vite": "^8.0.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,15 @@
+# Respaldo reproducible. NO se usa en este despliegue: el backend es
+# pouchdb-server local (scripts/start-couchdb.sh) + cloudflared quick tunnel.
+services:
+  couchdb:
+    image: apache/couchdb:3.3
+    container_name: tiendacellphone-couchdb
+    ports:
+      - '5984:5984'
+    environment:
+      COUCHDB_USER: ${COUCHDB_USER:-tiendacell_admin}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD:-cambia-esta-contrasena}
+    volumes:
+      - ./.data/couchdb/data:/opt/couchdb/data
+      - ./.data/couchdb/local.ini:/opt/couchdb/etc/local.d/local.ini
+    restart: unless-stopped

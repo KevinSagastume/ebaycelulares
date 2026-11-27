@@ -1,0 +1,40 @@
+// app.scss se compila después de quasar.variables.scss
+.tc-hero {
+  background-image: linear-gradient(
+    135deg,
+    $primary 0%,
+    $secondary 65%,
+    $dark 100%
+  );
+}
+
+.tc-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(74, 20, 140, 0.22);
+  }
+}
+
+.tc-precio {
+  color: $primary;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tc-ellipsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tc-imagen-placeholder {
+  min-height: 180px;
+}
+
+body {
+  background: #f7f5fa;
+}

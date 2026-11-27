@@ -1,0 +1,16 @@
+node_modules
+/dist
+.quasar/
+.env
+.env.local
+.env.*
+!.env.example
+.data/
+/bin/cloudflared
+/log.txt
+*.log
+fotos-propias/
+TiendaCellPhone-spa-netlify/
+TiendaCellPhone-spa-netlify.zip
+EVIDENCIA_CREDENCIALES.md
+PROMPT_PARA_COMPANEROS.md

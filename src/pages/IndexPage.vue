@@ -1,165 +1,187 @@
 <template>
   <q-page class="q-pa-md">
-    <div class="row items-center justify-between q-mb-md">
-      <div>
-        <div class="text-h4 text-primary">
-          Celulares disponibles
+    <div class="tc-wrap">
+      <div class="row items-end justify-between q-mt-sm q-mb-lg">
+        <div>
+          <div class="tc-eyebrow">
+            Catálogo
+          </div>
+          <h1 class="tc-page-title q-my-xs">
+            Celulares disponibles
+          </h1>
+          <div class="row items-center q-gutter-sm">
+            <span class="tc-count-chip">
+              <q-icon
+                name="smartphone"
+                size="14px"
+              />
+              {{ anuncios.length }} anuncios publicados
+            </span>
+            <span class="tc-subtitle">Encuentra tu próximo dispositivo</span>
+          </div>
         </div>
-        <div class="text-caption text-grey-7">
-          {{ anuncios.length }} anuncios publicados
-        </div>
-      </div>
-      <q-select
-        v-model="orden"
-        dense
-        outlined
-        :options="opcionesOrden"
-        emit-value
-        map-options
-        label="Ordenar por"
-        style="min-width: 190px"
-      />
-    </div>
-
-    <q-banner
-      v-if="error"
-      rounded
-      inline-actions
-      class="bg-negative text-white q-mb-md"
-    >
-      No se pudo conectar con la base de datos: {{ error }}
-      <template #action>
-        <q-btn
-          flat
-          color="white"
-          label="Reintentar"
-          @click="cargar"
+        <q-select
+          v-model="orden"
+          dense
+          outlined
+          :options="opcionesOrden"
+          emit-value
+          map-options
+          label="Ordenar por"
+          class="tc-sort"
+          style="min-width: 210px"
         />
-      </template>
-    </q-banner>
+      </div>
 
-    <div
-      v-if="cargando"
-      class="row q-col-gutter-md"
-    >
-      <div
-        v-for="n in 8"
-        :key="`skeleton-${n}`"
-        class="col-xs-12 col-sm-6 col-md-4 col-lg-3"
+      <q-banner
+        v-if="error"
+        rounded
+        inline-actions
+        class="bg-negative text-white q-mb-lg"
       >
-        <q-card
-          flat
-          bordered
-        >
-          <q-skeleton
-            height="180px"
-            square
+        No se pudo conectar con la base de datos: {{ error }}
+        <template #action>
+          <q-btn
+            flat
+            color="white"
+            label="Reintentar"
+            @click="cargar"
           />
-          <q-card-section>
-            <q-skeleton type="text" />
-            <q-skeleton
-              type="text"
-              width="60%"
-            />
-          </q-card-section>
-        </q-card>
-      </div>
-    </div>
+        </template>
+      </q-banner>
 
-    <div
-      v-else-if="!anunciosFiltrados.length"
-      class="text-center q-pa-xl"
-    >
-      <q-icon
-        name="search_off"
-        size="64px"
-        color="grey-5"
-      />
-      <div class="text-h6 q-mt-md">
-        No hay anuncios que coincidan
-      </div>
-      <q-btn
-        flat
-        color="primary"
-        label="Limpiar filtros"
-        class="q-mt-sm"
-        @click="filtros.limpiarFiltros()"
-      />
-    </div>
-
-    <template v-else>
-      <div class="row q-col-gutter-md">
+      <div
+        v-if="cargando"
+        class="row q-col-gutter-lg"
+      >
         <div
-          v-for="item in anunciosPaginados"
-          :key="item.id"
+          v-for="n in 8"
+          :key="`skeleton-${n}`"
           class="col-xs-12 col-sm-6 col-md-4 col-lg-3"
         >
           <q-card
             flat
-            bordered
-            class="tc-card full-height column"
-            @click="irAlAnuncio(item.id)"
+            class="tc-skeleton-card"
           >
-            <q-img
-              :src="item.imagenes?.[0] || item.imagen || placeholder"
-              :ratio="4 / 3"
-              class="bg-grey-2"
-              :alt="item.titulo"
-            >
-              <template #error>
-                <div
-                  class="absolute-full column flex-center bg-grey-2 text-grey-7"
-                >
-                  <q-icon
-                    name="image_not_supported"
-                    size="40px"
-                  />
-                  <div class="text-caption">
-                    Sin imagen
-                  </div>
-                </div>
-              </template>
-              <q-badge
-                v-if="item.estado"
-                floating
-                color="primary"
-                class="q-ma-xs"
-              >
-                {{ item.estado }}
-              </q-badge>
-            </q-img>
-
-            <q-card-section class="q-pb-xs">
-              <div class="text-caption text-primary text-weight-medium">
-                {{ item.marca || 'Sin marca' }}
-              </div>
-              <div class="text-subtitle1 text-weight-bold tc-ellipsis">
-                {{ item.titulo }}
-              </div>
-              <div class="text-caption text-grey-7 tc-ellipsis">
-                {{ [item.modelo, item.sistema, item.pantalla].filter(Boolean).join(' · ') }}
-              </div>
-            </q-card-section>
-
-            <q-card-section class="q-pt-none q-mt-auto">
-              <div class="tc-precio text-h6">
-                {{ formatoPrecio(item.precio) }}
-              </div>
+            <q-skeleton
+              height="200px"
+              square
+            />
+            <q-card-section>
+              <q-skeleton type="text" />
+              <q-skeleton
+                type="text"
+                width="65%"
+              />
             </q-card-section>
           </q-card>
         </div>
       </div>
 
-      <div class="row justify-center q-mt-lg">
-        <q-pagination
-          v-model="paginaActual"
-          :max="totalPaginas"
-          :max-pages="7"
-          direction-links
+      <div
+        v-else-if="!anunciosFiltrados.length"
+        class="tc-empty-state column flex-center text-center"
+      >
+        <q-icon
+          name="search_off"
+          size="56px"
           color="primary"
         />
+        <div class="tc-section-title q-mt-md">
+          No hay anuncios que coincidan
+        </div>
+        <div class="tc-subtitle q-mt-xs">
+          Prueba a ajustar los filtros o el buscador.
+        </div>
+        <q-btn
+          flat
+          color="primary"
+          label="Limpiar filtros"
+          class="q-mt-md tc-back-btn"
+          @click="filtros.limpiarFiltros()"
+        />
       </div>
-    </template>
+
+      <template v-else>
+        <div class="row q-col-gutter-lg">
+          <div
+            v-for="item in anunciosPaginados"
+            :key="item.id"
+            class="col-xs-12 col-sm-6 col-md-4 col-lg-3"
+          >
+            <q-card
+              flat
+              class="tc-card full-height column"
+              @click="irAlAnuncio(item.id)"
+            >
+              <q-img
+                :src="fotoPrincipal(item) || placeholder"
+                :ratio="4 / 3"
+                fit="contain"
+                class="tc-foto tc-card-media"
+                :alt="item.titulo"
+              >
+                <template #error>
+                  <div
+                    class="absolute-full column flex-center text-grey-7"
+                  >
+                    <q-icon
+                      name="image_not_supported"
+                      size="40px"
+                    />
+                    <div class="text-caption">
+                      Sin imagen
+                    </div>
+                  </div>
+                </template>
+                <q-badge
+                  v-if="item.estado"
+                  floating
+                  color="primary"
+                  class="tc-estado q-ma-sm"
+                >
+                  {{ item.estado }}
+                </q-badge>
+              </q-img>
+
+              <q-card-section class="tc-card-body q-pb-xs">
+                <div class="tc-eyebrow">
+                  {{ item.marca || 'Sin marca' }}
+                </div>
+                <div class="text-subtitle1 text-weight-bold tc-ellipsis q-mt-xs">
+                  {{ item.titulo }}
+                </div>
+                <div class="tc-spec-line tc-ellipsis q-mt-xs">
+                  {{ [item.modelo, item.sistema, item.pantalla].filter(Boolean).join(' · ') }}
+                </div>
+              </q-card-section>
+
+              <q-card-section class="tc-card-foot q-pt-none q-mt-auto">
+                <div class="tc-precio-chip row items-center justify-between">
+                  <span class="tc-precio">{{ formatoPrecio(item.precio) }}</span>
+                  <q-icon
+                    name="arrow_forward"
+                    color="primary"
+                    size="18px"
+                  />
+                </div>
+              </q-card-section>
+            </q-card>
+          </div>
+        </div>
+
+        <div class="row justify-center q-mt-xl">
+          <q-pagination
+            v-model="paginaActual"
+            :max="totalPaginas"
+            :max-pages="7"
+            direction-links
+            color="primary"
+            class="tc-pagination"
+          />
+        </div>
+      </template>
+    </div>
   </q-page>
 </template>
 
@@ -168,6 +190,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useFiltrosStore } from 'stores/filtros'
 import { obtenerAnuncios } from 'services/celularesService'
+import { fotoPrincipal } from 'composables/useFotosProducto'
 
 const router = useRouter()
 const filtros = useFiltrosStore()
@@ -180,7 +203,7 @@ const porPagina = 8
 const placeholder =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#efeaf5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6a1b9a" font-family="sans-serif">Sin imagen</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#f4eefb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6a1b9a" font-family="sans-serif">Sin imagen</text></svg>'
   )
 
 const opcionesOrden = [
@@ -222,9 +245,9 @@ function irAlAnuncio(id) {
 }
 
 function formatoPrecio(valor) {
-  return new Intl.NumberFormat('es-ES', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'EUR'
+    currency: 'USD'
   }).format(Number(valor) || 0)
 }
 

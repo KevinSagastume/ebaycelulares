@@ -4,7 +4,7 @@
       elevated
       class="tc-hero text-white"
     >
-      <q-toolbar>
+      <q-toolbar class="tc-header-toolbar">
         <q-btn
           flat
           dense
@@ -22,16 +22,16 @@
           aria-label="Filtros"
           @click="abrirFiltros"
         />
-        <q-toolbar-title>
-          <q-avatar
-            icon="smartphone"
-            color="white"
-            text-color="primary"
-          />
-          TiendaCellPhone
-          <div class="text-caption text-weight-light gt-sm">
-            Compra y venta de celulares
-          </div>
+        <q-toolbar-title class="tc-brand q-ml-sm">
+          <span class="tc-brand-mark">
+            <q-icon
+              name="smartphone"
+              size="22px"
+            />
+          </span>
+          <span class="column items-center">
+            <span class="tc-brand-name">TiendaCellPhone</span>
+          </span>
         </q-toolbar-title>
         <q-btn
           flat
@@ -51,20 +51,22 @@
         </q-btn>
       </q-toolbar>
 
-      <div class="row justify-center q-px-md q-pb-sm gt-sm">
-        <q-input
-          v-model="filtros.busqueda"
-          dark
-          dense
-          outlined
-          clearable
-          placeholder="Buscar por marca, modelo o sistema..."
-          style="width: min(640px, 100%)"
-        >
-          <template #prepend>
-            <q-icon name="search" />
-          </template>
-        </q-input>
+      <div class="q-px-md q-pb-sm gt-sm">
+        <div class="tc-search-wrap">
+          <q-input
+            v-model="filtros.busqueda"
+            dark
+            dense
+            outlined
+            clearable
+            class="tc-search"
+            placeholder="Buscar por marca, modelo o sistema..."
+          >
+            <template #prepend>
+              <q-icon name="search" />
+            </template>
+          </q-input>
+        </div>
       </div>
       <div class="q-px-sm q-pb-sm lt-md">
         <q-input
@@ -73,6 +75,7 @@
           dense
           outlined
           clearable
+          class="tc-search"
           placeholder="Buscar celulares..."
         >
           <template #prepend>
@@ -85,7 +88,7 @@
         v-model="tab"
         dense
         align="left"
-        class="tc-hero"
+        class="tc-tabs text-white"
       >
         <q-tab
           name="inicio"
@@ -114,131 +117,145 @@
       bordered
       :width="300"
     >
-      <div
-        v-if="leftContenido === 'filtros'"
-        class="q-pa-md"
-      >
-        <div class="row items-center justify-between q-mb-sm">
-          <div class="text-h6 text-primary">
+      <template v-if="leftContenido === 'filtros'">
+        <div class="tc-drawer-head">
+          <div class="tc-eyebrow text-white">
+            Catálogo
+          </div>
+          <div class="tc-drawer-title q-mt-xs">
             Filtros
           </div>
+        </div>
+        <div class="tc-drawer-body">
           <q-btn
             flat
             dense
             color="primary"
-            label="Limpiar"
+            icon="restart_alt"
+            label="Limpiar filtros"
+            class="full-width q-mb-md tc-back-btn"
             @click="filtros.limpiarFiltros()"
           />
-        </div>
-        <q-select
-          filled
-          dense
-          emit-value
-          map-options
-          label="Marca"
-          :options="opcionesMarcas"
-          :model-value="filtros.marca"
-          clearable
-          @update:model-value="filtros.setMarca"
-        />
-        <q-select
-          filled
-          dense
-          emit-value
-          map-options
-          label="Sistema"
-          :options="opcionesSistemas"
-          :model-value="filtros.sistema"
-          clearable
-          class="q-mt-md"
-          @update:model-value="filtros.setSistema"
-        />
-        <q-select
-          filled
-          dense
-          emit-value
-          map-options
-          label="Pantalla (pulgadas)"
-          :options="opcionesPantallas"
-          :model-value="filtros.pantalla"
-          clearable
-          class="q-mt-md"
-          @update:model-value="filtros.setPantalla"
-        />
-        <div class="text-subtitle2 q-mt-lg q-mb-sm">
-          Precio (€)
-        </div>
-        <div class="row q-col-gutter-sm">
-          <div class="col-6">
-            <q-input
-              filled
-              dense
-              type="number"
-              min="0"
-              label="Mínimo"
-              :model-value="filtros.precioMin"
-              @update:model-value="filtros.setPrecioMin"
-            />
+          <q-select
+            filled
+            dense
+            emit-value
+            map-options
+            label="Marca"
+            :options="opcionesMarcas"
+            :model-value="filtros.marca"
+            clearable
+            @update:model-value="filtros.setMarca"
+          />
+          <q-select
+            filled
+            dense
+            emit-value
+            map-options
+            label="Sistema"
+            :options="opcionesSistemas"
+            :model-value="filtros.sistema"
+            clearable
+            class="q-mt-md"
+            @update:model-value="filtros.setSistema"
+          />
+          <q-select
+            filled
+            dense
+            emit-value
+            map-options
+            label="Pantalla (pulgadas)"
+            :options="opcionesPantallas"
+            :model-value="filtros.pantalla"
+            clearable
+            class="q-mt-md"
+            @update:model-value="filtros.setPantalla"
+          />
+          <div class="tc-section-title q-mt-lg q-mb-sm">
+            Precio ($)
           </div>
-          <div class="col-6">
-            <q-input
-              filled
-              dense
-              type="number"
-              min="0"
-              label="Máximo"
-              :model-value="filtros.precioMax"
-              @update:model-value="filtros.setPrecioMax"
-            />
+          <div class="row q-col-gutter-sm">
+            <div class="col-6">
+              <q-input
+                filled
+                dense
+                type="number"
+                min="0"
+                label="Mínimo"
+                :model-value="filtros.precioMin"
+                @update:model-value="filtros.setPrecioMin"
+              />
+            </div>
+            <div class="col-6">
+              <q-input
+                filled
+                dense
+                type="number"
+                min="0"
+                label="Máximo"
+                :model-value="filtros.precioMax"
+                @update:model-value="filtros.setPrecioMax"
+              />
+            </div>
+          </div>
+          <div class="text-caption tc-subtitle q-mt-lg">
+            {{ filtros.filtrosActivos ? 'Hay filtros activos' : 'Sin filtros activos' }}
           </div>
         </div>
-        <div class="text-caption text-grey-7 q-mt-lg">
-          {{ filtros.filtrosActivos ? 'Hay filtros activos' : 'Sin filtros activos' }}
-        </div>
-      </div>
+      </template>
 
-      <q-list
-        v-else
-        padding
-      >
-        <q-item
-          clickable
-          to="/"
+      <template v-else>
+        <div class="tc-drawer-head">
+          <div class="tc-eyebrow text-white">
+            Navegación
+          </div>
+          <div class="tc-drawer-title q-mt-xs">
+            Menú
+          </div>
+        </div>
+        <q-list
+          padding
+          class="tc-drawer-body"
         >
-          <q-item-section avatar>
-            <q-icon name="home" />
-          </q-item-section>
-          <q-item-section>Inicio</q-item-section>
-        </q-item>
-        <q-item
-          clickable
-          to="/nuevo"
-        >
-          <q-item-section avatar>
-            <q-icon name="add_circle" />
-          </q-item-section>
-          <q-item-section>Nuevo anuncio</q-item-section>
-        </q-item>
-        <q-item
-          clickable
-          to="/estadisticas"
-        >
-          <q-item-section avatar>
-            <q-icon name="bar_chart" />
-          </q-item-section>
-          <q-item-section>Estadísticas</q-item-section>
-        </q-item>
-        <q-separator />
-        <q-item
-          clickable
-          @click="abrirFiltros"
-        >
-          <q-item-section avatar>
-            <q-icon name="filter_list" />
-          </q-item-section>
-          <q-item-section>Filtros de búsqueda</q-item-section>
-        </q-item>
-      </q-list>
+          <q-item
+            clickable
+            to="/"
+          >
+            <q-item-section avatar>
+              <q-icon name="home" />
+            </q-item-section>
+            <q-item-section>Inicio</q-item-section>
+          </q-item>
+          <q-item
+            clickable
+            to="/nuevo"
+          >
+            <q-item-section avatar>
+              <q-icon name="add_circle" />
+            </q-item-section>
+            <q-item-section>Nuevo anuncio</q-item-section>
+          </q-item>
+          <q-item
+            clickable
+            to="/estadisticas"
+          >
+            <q-item-section avatar>
+              <q-icon name="bar_chart" />
+            </q-item-section>
+            <q-item-section>Estadísticas</q-item-section>
+          </q-item>
+          <q-separator />
+          <q-item
+            clickable
+            @click="abrirFiltros"
+          >
+            <q-item-section avatar>
+              <q-icon name="filter_list" />
+            </q-item-section>
+            <q-item-section>Filtros de búsqueda</q-item-section>
+          </q-item>
+        </q-list>
+      </template>
     </q-drawer>
 
     <q-drawer
@@ -248,34 +265,43 @@
       :width="360"
     >
       <div class="column full-height">
-        <div class="q-pa-md row items-center justify-between">
-          <div class="text-h6 text-primary">
-            Tu carrito
+        <div class="tc-drawer-head row items-center justify-between">
+          <div>
+            <div class="tc-eyebrow text-white">
+              Tu selección
+            </div>
+            <div class="tc-drawer-title q-mt-xs">
+              Carrito
+            </div>
           </div>
           <q-btn
             flat
             dense
             round
             icon="close"
+            color="white"
             @click="cartDrawer = false"
           />
         </div>
-        <q-separator />
         <div class="col scroll">
           <q-banner
             v-if="!carrito.items.length"
-            class="bg-grey-2 q-ma-md"
+            rounded
+            class="tc-empty-state q-ma-md"
           >
             Tu carrito está vacío.
           </q-banner>
           <q-item
             v-for="item in carrito.items"
             :key="item.id"
+            class="tc-cart-item"
           >
             <q-item-section thumbnail>
               <q-img
-                :src="item.imagen || placeholder"
+                :src="fotoPrincipal(item) || placeholder"
                 :ratio="1"
+                fit="contain"
+                class="tc-cart-thumb"
               />
             </q-item-section>
             <q-item-section>
@@ -291,15 +317,17 @@
                   round
                   outline
                   size="sm"
+                  color="primary"
                   icon="remove"
                   @click="carrito.decrementar(item.id)"
                 />
-                <span class="text-caption">{{ item.cantidad }}</span>
+                <span class="tc-qty">{{ item.cantidad }}</span>
                 <q-btn
                   dense
                   round
                   outline
                   size="sm"
+                  color="primary"
                   icon="add"
                   @click="carrito.incrementar(item.id)"
                 />
@@ -317,17 +345,16 @@
             </q-item-section>
           </q-item>
         </div>
-        <q-separator />
-        <div class="q-pa-md">
-          <div class="row justify-between text-h6 q-mb-md">
-            <span>Total</span>
+        <div class="tc-checkout">
+          <div class="row justify-between items-end q-mb-md">
+            <span class="tc-section-title">Total</span>
             <span class="tc-precio">{{ formatoPrecio(carrito.total) }}</span>
           </div>
           <q-btn
             color="primary"
             icon="shopping_bag"
             label="Comprar"
-            class="full-width"
+            class="full-width tc-back-btn"
             :disable="!carrito.items.length"
             @click="comprar"
           />
@@ -354,6 +381,7 @@ import { ref } from 'vue'
 import { Notify } from 'quasar'
 import { useFiltrosStore } from 'stores/filtros'
 import { useCarritoStore } from 'stores/carrito'
+import { fotoPrincipal } from 'composables/useFotosProducto'
 
 const filtros = useFiltrosStore()
 const carrito = useCarritoStore()
@@ -365,7 +393,7 @@ const tab = ref('inicio')
 const placeholder =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#efeaf5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6a1b9a" font-family="sans-serif">Sin imagen</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#f4eefb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6a1b9a" font-family="sans-serif">Sin imagen</text></svg>'
   )
 
 const opcionesMarcas = [
@@ -397,9 +425,9 @@ function abrirMenu() {
 }
 
 function formatoPrecio(valor) {
-  return new Intl.NumberFormat('es-ES', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'EUR'
+    currency: 'USD'
   }).format(Number(valor) || 0)
 }
 

@@ -1,27 +1,181 @@
-// app.scss se compila después de quasar.variables.scss
-.tc-hero {
-  background-image: linear-gradient(
-    135deg,
-    $primary 0%,
-    $secondary 65%,
-    $dark 100%
-  );
+// app.scss se compila después de quasar.variables.scss.
+// Paleta: morado (primary/secondary/accent) + neutros. Sin otros colores.
+$tc-ink: #24242a;
+$tc-muted: #6f6f78;
+$tc-line: #ebe3f3;
+$tc-canvas: #f8f6fb;
+$tc-soft: #f4eefb;
+$tc-soft-2: #faf7fd;
+
+html,
+body {
+  background: $tc-canvas;
+  color: $tc-ink;
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.tc-card {
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  cursor: pointer;
+.tc-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(74, 20, 140, 0.22);
+/* ---------- Encabezado ---------- */
+.tc-hero {
+  background-image:
+    radial-gradient(
+      circle at 85% -10%,
+      rgba(255, 255, 255, 0.16),
+      transparent 48%
+    ),
+    linear-gradient(
+      120deg,
+      $secondary 0%,
+      $primary 58%,
+      #7b1fa2 100%
+    );
+}
+
+.tc-header-toolbar {
+  min-height: 66px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.tc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tc-brand-mark {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.tc-brand-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.tc-search-wrap {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.tc-search {
+  .q-field__control {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding-left: 6px;
+    backdrop-filter: blur(6px);
   }
+
+  .q-field__control::before,
+  .q-field__control::after {
+    display: none;
+  }
+
+  .q-field__native,
+  .q-field__input::placeholder {
+    color: #fff;
+    opacity: 0.92;
+  }
+
+  .q-icon {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.tc-tabs {
+  background: transparent;
+
+  .q-tab {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 12px 12px 0 0;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .q-tab__indicator {
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #fff;
+  }
+}
+
+/* ---------- Tipografía y superficies ---------- */
+.tc-eyebrow {
+  color: $primary;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.tc-page-title {
+  color: $tc-ink;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.tc-subtitle {
+  color: $tc-muted;
+  font-size: 0.9rem;
+}
+
+.tc-surface {
+  background: #fff;
+  border: 1px solid $tc-line;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(74, 20, 140, 0.06);
+}
+
+.tc-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: $tc-soft;
+  color: $primary;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .tc-precio {
   color: $primary;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.tc-precio-chip {
+  background: $tc-soft;
+  border-radius: 14px;
+  padding: 10px 14px;
 }
 
 .tc-ellipsis {
@@ -31,10 +185,257 @@
   overflow: hidden;
 }
 
-.tc-imagen-placeholder {
-  min-height: 180px;
+.tc-estado {
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(74, 20, 140, 0.25);
 }
 
-body {
-  background: #f7f5fa;
+/* ---------- Tarjetas de producto ---------- */
+.tc-card {
+  border: 1px solid $tc-line;
+  border-radius: 18px !important;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(74, 20, 140, 0.05);
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($primary, 0.38);
+    box-shadow: 0 16px 34px rgba(74, 20, 140, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.tc-card-media {
+  background: $tc-soft;
+  padding: 14px;
+}
+
+.tc-foto {
+  .q-img__image {
+    object-fit: contain;
+  }
+}
+
+.tc-card-body {
+  padding: 16px 16px 8px;
+}
+
+.tc-card-foot {
+  padding: 6px 16px 16px;
+}
+
+.tc-spec-line {
+  color: $tc-muted;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.tc-skeleton-card {
+  border-radius: 18px !important;
+  border: 1px solid $tc-line;
+  overflow: hidden;
+}
+
+/* ---------- Detalle y carrusel ---------- */
+.tc-carousel {
+  border: 1px solid $tc-line;
+  border-radius: 20px !important;
+  background: $tc-soft;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(74, 20, 140, 0.08);
+
+  .q-carousel__slide {
+    background-color: $tc-soft;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+  }
+
+  .q-carousel__arrow {
+    background: rgba($primary, 0.92);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(74, 20, 140, 0.3);
+  }
+
+  .q-carousel__navigation-icon {
+    color: rgba($primary, 0.4);
+
+    &--active {
+      color: $primary;
+      transform: scale(1.3);
+    }
+  }
+}
+
+.tc-detail-panel {
+  border: 1px solid $tc-line;
+  border-radius: 20px;
+  background: #fff;
+  padding: 22px;
+  box-shadow: 0 12px 32px rgba(74, 20, 140, 0.07);
+}
+
+.tc-specs {
+  border-radius: 14px !important;
+  border-color: $tc-line !important;
+  overflow: hidden;
+
+  .q-item {
+    min-height: 46px;
+  }
+
+  .q-item__label--caption {
+    color: $tc-muted;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.tc-back-btn {
+  border-radius: 10px !important;
+}
+
+/* ---------- Formulario y estados vacíos ---------- */
+.tc-form-card {
+  border: 1px solid $tc-line;
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(74, 20, 140, 0.07);
+  padding: 26px;
+}
+
+.tc-section-title {
+  color: $tc-ink;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tc-preview-frame {
+  border: 1px solid $tc-line;
+  border-radius: 14px;
+  overflow: hidden;
+  background: $tc-soft-2;
+
+  .q-img__image {
+    object-fit: contain;
+  }
+}
+
+.tc-empty-state {
+  border: 1px dashed rgba($primary, 0.28);
+  border-radius: 20px;
+  background: $tc-soft-2;
+  padding: 48px 20px;
+}
+
+/* ---------- Drawers ---------- */
+.tc-drawer-head {
+  padding: 20px 18px;
+  background: linear-gradient(135deg, $secondary, $primary);
+  color: #fff;
+}
+
+.tc-drawer-body {
+  padding: 18px;
+}
+
+.tc-drawer-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.tc-cart-item {
+  border-radius: 14px;
+  margin: 8px;
+  padding: 10px !important;
+  border: 1px solid $tc-line;
+}
+
+.tc-cart-thumb {
+  border-radius: 10px;
+  background: $tc-soft;
+
+  .q-img__image {
+    object-fit: contain;
+  }
+}
+
+.tc-qty {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.tc-checkout {
+  border-top: 1px solid $tc-line;
+  padding: 18px;
+  background: $tc-soft-2;
+}
+
+/* ---------- Paginación y centros ---------- */
+.tc-pagination {
+  .q-btn {
+    border-radius: 10px !important;
+  }
+}
+
+.tc-center-card {
+  border: 1px solid $tc-line;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(74, 20, 140, 0.06);
+  padding: 36px;
+}
+
+/* ---------- Adaptación ---------- */
+@media (max-width: 1023px) {
+  .tc-card-media {
+    padding: 10px;
+  }
+
+  .tc-detail-panel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 599px) {
+  .tc-wrap {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .tc-form-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .tc-detail-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .tc-carousel {
+    border-radius: 16px !important;
+  }
+
+  .tc-brand-name {
+    font-size: 1rem;
+  }
 }

@@ -20,7 +20,7 @@
           round
           icon="filter_list"
           aria-label="Filtros"
-          @click="abrirFiltros"
+          @click="alternarFiltros"
         />
         <q-toolbar-title class="tc-brand q-ml-sm">
           <span class="tc-brand-mark">
@@ -417,6 +417,14 @@ const opcionesPantallas = ['5.8', '6.1', '6.5', '6.7', '6.8'].map((valor) => ({
 function abrirFiltros() {
   leftContenido.value = 'filtros'
   leftDrawer.value = true
+}
+
+function alternarFiltros() {
+  if (leftDrawer.value && leftContenido.value === 'filtros') {
+    leftDrawer.value = false
+    return
+  }
+  abrirFiltros()
 }
 
 function abrirMenu() {

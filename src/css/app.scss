@@ -413,6 +413,20 @@ body {
   .tc-detail-panel {
     padding: 18px;
   }
+
+  // En modo superpuesto el drawer queda sobre el encabezado; se coloca debajo
+  // de él y se desplaza su contenido para que el botón siga siendo toggle.
+  .q-drawer--left {
+    z-index: 1000 !important;
+  }
+
+  .q-drawer__backdrop {
+    z-index: 999 !important;
+  }
+
+  .q-drawer--left .q-drawer__content {
+    padding-top: 170px;
+  }
 }
 
 @media (max-width: 599px) {

@@ -30,7 +30,7 @@
             />
           </span>
           <span class="column items-center">
-            <span class="tc-brand-name">TiendaCellPhone</span>
+            <span class="tc-brand-name">Store Cellular</span>
           </span>
         </q-toolbar-title>
         <q-btn
